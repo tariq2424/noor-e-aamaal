@@ -105,7 +105,7 @@ export default function ReportPage() {
   return (
     <div className="space-y-4">
       <PageTitle>{t.report.title}</PageTitle>
-      <Link to={monthKey === currentKey ? "/tracker" : `/tracker?month=${monthKey}`} className="inline-flex items-center gap-1 text-sm font-bold text-emerald-main">
+      <Link replace to={monthKey === currentKey ? "/tracker" : `/tracker?month=${monthKey}`} className="inline-flex items-center gap-1 text-sm font-bold text-emerald-main">
         <ArrowLeft size={18} aria-hidden="true" />
         {t.report.back}
       </Link>

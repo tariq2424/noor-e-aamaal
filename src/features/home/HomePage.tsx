@@ -120,7 +120,7 @@ export default function HomePage() {
       <ul className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-2 lg:grid-cols-2">
         {statusRows.map((r) => (
           <li key={r.activity}>
-            <Link to="/tracker" className="block rounded-xl px-1 py-1 transition-colors active:bg-emerald-soft">
+            <Link replace to="/tracker" className="block rounded-xl px-1 py-1 transition-colors active:bg-emerald-soft">
               <div className="flex items-end justify-between gap-2 text-sm">
                 <span className="min-w-0 break-words font-bold">
                   {t.tracker.activities[r.activity]}

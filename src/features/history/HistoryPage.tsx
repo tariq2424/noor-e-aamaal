@@ -47,6 +47,7 @@ export default function HistoryPage() {
           return (
             <li key={key}>
               <Link
+                replace
                 to={isCurrent ? "/tracker" : `/tracker?month=${key}`}
                 className={
                   "block rounded-2xl border bg-white p-4 shadow-md shadow-[#052a1e]/10 transition-all duration-150 active:scale-[0.99] " +

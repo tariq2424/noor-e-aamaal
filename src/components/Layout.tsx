@@ -52,6 +52,7 @@ export default function Layout() {
           {tabs.map(({ to, label, icon: Icon }) => (
             <li key={to} className="min-w-0">
               <NavLink
+                replace
                 to={to}
                 end={to === "/"}
                 className={({ isActive }) =>

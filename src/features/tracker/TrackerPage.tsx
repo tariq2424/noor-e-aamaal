@@ -85,6 +85,7 @@ export default function TrackerPage() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <PageTitle>{t.tracker.title}</PageTitle>
         <Link
+          replace
           to={isCurrent ? "/report" : `/report?month=${monthKey}`}
           className="inline-flex items-center gap-1.5 rounded-full border border-[#e2bf55] bg-[#052a1e] px-4 text-sm font-bold text-[#fffdf6] shadow transition-all duration-150 active:scale-95"
         >
@@ -139,7 +140,7 @@ export default function TrackerPage() {
         {members.length === 0 ? (
           <div className="rounded-2xl border border-gold/40 bg-white p-6 text-center">
             <p className="text-ink/80">{t.tracker.noMembers}</p>
-            <Link to="/members" className="mt-3 inline-flex items-center rounded-xl bg-emerald-main px-5 font-bold text-white">
+            <Link replace to="/members" className="mt-3 inline-flex items-center rounded-xl bg-emerald-main px-5 font-bold text-white">
               {t.nav.members}
             </Link>
           </div>

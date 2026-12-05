@@ -9,7 +9,7 @@ export const hi = {
 
   splash: { skip: "छोड़ें", tagline: "इस्लामी माहाना आमाल ट्रैकर" },
 
-  exit: { title: "ऐप बंद करें?", text: "क्या आप ऐप से बाहर निकलना चाहते हैं?", yes: "हाँ", no: "नहीं" },
+  exit: { toast: "बाहर निकलने के लिए फिर से Back दबाएँ" },
 
   nav: { home: "होम", tracker: "ट्रैकर", history: "हिस्ट्री", members: "मेंबर", settings: "सेटिंग" },
 

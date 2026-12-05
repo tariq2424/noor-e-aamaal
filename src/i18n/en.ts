@@ -7,7 +7,7 @@ export const en: Dictionary = {
 
   splash: { skip: "Skip", tagline: "Islamic Monthly Amal Tracker" },
 
-  exit: { title: "Close the app?", text: "Do you want to exit the app?", yes: "Yes", no: "No" },
+  exit: { toast: "Press back again to exit" },
 
   nav: { home: "Home", tracker: "Tracker", history: "History", members: "Members", settings: "Settings" },
 

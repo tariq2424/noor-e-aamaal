@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b3d2e" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Noor-e-Aamaal" />
+    <title>नूर-ए-आमाल</title>
+      <style>
+      /* App khulte hi (JS aane se pehle bhi) hara parda: dashboard intro se pehle kabhi nahi dikhta */
+      html, body { background: #052a1e; margin: 0; }
+      #boot { position: fixed; inset: 0; z-index: 40; background: radial-gradient(ellipse at 50% 42%, #12784a 0%, #052a1e 70%); }
+    </style>
+  </head>
+  <body>
+    <div id="boot"></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

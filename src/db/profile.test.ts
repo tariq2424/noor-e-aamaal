@@ -2,7 +2,7 @@ import "fake-indexeddb/auto";
 import { beforeEach, describe, expect, it } from "vitest";
 import { db } from "./db";
 import { addMember } from "./members";
-import { adoptProfile, createProfile, getProfile, updateProfile } from "./profile";
+import { adoptProfile, createProfile, getProfile, removeProfile, updateProfile } from "./profile";
 
 beforeEach(async () => {
   await db.members.clear();
@@ -43,5 +43,13 @@ describe("profile", () => {
     await updateProfile("Rehana Khan", "Mumbai");
     const me = await getProfile();
     expect([me?.name, me?.city]).toEqual(["Rehana Khan", "Mumbai"]);
+  });
+
+  it("profile hatane par member aur uska record bana rehta hai", async () => {
+    await createProfile("Rehana", "Pune");
+    await removeProfile();
+    expect(await getProfile()).toBeUndefined();
+    expect(await db.members.count()).toBe(1);
+    expect((await db.members.toArray())[0].name).toBe("Rehana");
   });
 });

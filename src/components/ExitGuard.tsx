@@ -4,7 +4,7 @@
 //  1. History hamesha [pehli entry, guard] rakhte hain (in-app links `replace` se chalte hain).
 //  2. Back dabane par hum pehli entry par pahunch jaate hain. Us entry ko abhi wale page ke URL se badal dete hain
 //     (page wahi rehta hai) aur "फिर से Back दबाएँ" ka sandesh dikhate hain.
-//  3. Ab hum history ki sabse pehli entry par hain, isliye 2.5 second mein dobara Back dabane par phone khud app band karta hai.
+//  3. Ab hum history ki sabse pehli entry par hain, isliye 3 second mein dobara Back dabane par phone khud app band karta hai.
 //  4. Koi dobara nahi dabata to sandesh hat'ta hai aur guard wapas daal dete hain.
 // Agar is beech user kisi page par jaata hai, to bhi guard turant wapas aa jaata hai.
 // Popstate ko hum router se PEHLE pakadte hain (module khulte hi listener lagta hai) aur router ko khabar hi nahi
@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import { useI18n } from "../i18n";
 
-const WAIT_MS = 2500;
+const WAIT_MS = 3000;
 let guardPushed = false;
 
 // Ye listener module ke import hote hi lagta hai, router ke mount hone se pehle. Isliye router ke listener se

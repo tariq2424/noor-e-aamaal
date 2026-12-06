@@ -4,10 +4,12 @@
 import { useMemo } from "react";
 import { Link } from "react-router";
 import { useLiveQuery } from "dexie-react-hooks";
-import { CalendarDays, ClipboardCheck, Users, UserX } from "lucide-react";
+import { CalendarDays, ClipboardCheck, Plus, Users, UserX } from "lucide-react";
 import { db } from "../../db/db";
 import { useI18n } from "../../i18n";
 import Card from "../../components/Card";
+import DomeEmblem from "../../components/DomeEmblem";
+import { usePreview } from "../profile/PreviewContext";
 import { currentMonthKey, daysInMonth, getWeekSlots, parseMonthKey, todayString, trackingMonthKey } from "../../domain/calendar";
 import { ACTIVITIES, doneByMembers, isWeekly, memberTotal } from "../../domain/tracker";
 import { START_MONTH } from "../../config/app";
@@ -18,6 +20,7 @@ const dayOf = (date: string) => Number(date.slice(8));
 
 export default function HomePage() {
   const { t } = useI18n();
+  const { preview, startProfile } = usePreview();
   const monthKey = trackingMonthKey(START_MONTH);
   const { year, month } = parseMonthKey(monthKey);
   const slots = getWeekSlots(monthKey);
@@ -30,7 +33,9 @@ export default function HomePage() {
   const currentWeek = slots.find((s) => todayStr >= s.start && todayStr <= s.end)?.number;
   const daysLeft = lastDay - today.getDate();
 
-  const members = useLiveQuery(() => db.members.toArray(), [], [] as Member[]);
+  // undefined = abhi padh rahe hain (tab tak kuch nahi dikhate, taaki khaali Home ek pal ke liye na chamke)
+  const loadedMembers = useLiveQuery(() => db.members.toArray());
+  const members: Member[] = loadedMembers ?? [];
   const rows = useLiveQuery(() => db.records.where("monthKey").equals(monthKey).toArray(), [monthKey], [] as MonthRecord[]);
 
   const active = members.filter((m) => m.active);
@@ -59,6 +64,9 @@ export default function HomePage() {
     });
   }, [active, rows, isThisMonth, currentWeek]);
 
+  if (loadedMembers === undefined) return null;
+  const empty = members.length === 0;
+
   return (
     <div className="stagger grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
     {/* Mahine ka bada card: naam, din, hafte, ginti ki patti */}
@@ -74,6 +82,7 @@ export default function HomePage() {
         {isThisMonth && ` · ${daysLeft} ${t.home.daysLeft}`}
       </p>
 
+      {!empty && (
       <div className="relative mt-4">
         <div className="mb-1 flex items-end justify-between text-sm">
           <span className="text-gold-soft">{t.home.progress}</span>
@@ -89,8 +98,26 @@ export default function HomePage() {
           {progress.done} / {progress.of} {t.home.marked}
         </p>
       </div>
+      )}
     </section>
 
+    {empty ? (
+      <Card className="flex flex-col items-center gap-3 py-6 text-center">
+        <DomeEmblem size={52} />
+        <p className="text-lg font-bold">{t.members.empty}</p>
+        {preview ? (
+          <button onClick={startProfile} className="min-h-12 w-full rounded-xl bg-emerald-main px-4 font-bold text-white shadow-md shadow-emerald-main/30 active:scale-[0.98]">
+            {t.profile.create}
+          </button>
+        ) : (
+          <Link replace to="/members" className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-main px-4 font-bold text-white shadow-md shadow-emerald-main/30 active:scale-[0.98]">
+            <Plus size={20} aria-hidden="true" />
+            {t.members.add}
+          </Link>
+        )}
+      </Card>
+    ) : (
+      <>
     {/* Members ki ginti */}
     <div className="grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-3">
       <Card>
@@ -109,8 +136,29 @@ export default function HomePage() {
       </Card>
     </div>
 
+      </>
+    )}
     </div>
 
+    {empty ? (
+      <Card className="lg:col-span-2 lg:row-start-3">
+        <h2 className="mb-3 flex items-center gap-2 font-bold">
+          <ClipboardCheck size={20} className="text-emerald-main" aria-hidden="true" />
+          {t.settings.amalTitle}
+        </h2>
+        <ul className="grid grid-cols-[minmax(0,1fr)] gap-2 lg:grid-cols-2">
+          {ACTIVITIES.map((a) => (
+            <li key={a} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-gold/30 bg-gold-soft/40 px-3 py-3">
+              <span className="min-w-0 break-words font-bold">{t.tracker.activities[a]}</span>
+              <span className="rounded-full bg-emerald-soft px-3 py-0.5 text-xs font-bold text-emerald-deep">
+                {isWeekly(a) ? t.tracker.weekly : t.tracker.monthly}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    ) : (
+    <>
     {/* Chaaron amal ka haal: monthly ka poore mahine ka, weekly ka aaj ke hafte ka. Dabane par Tracker khulta hai. */}
     <Card className="lg:col-span-2 lg:row-start-3">
       <h2 className="mb-3 flex items-center gap-2 font-bold">
@@ -141,6 +189,8 @@ export default function HomePage() {
         ))}
       </ul>
     </Card>
+    </>
+    )}
     <Card className="lg:col-start-2 lg:row-start-1 lg:h-full">
       <h2 className="mb-3 flex items-center gap-2 font-bold">
         <CalendarDays size={20} className="text-emerald-main" aria-hidden="true" />

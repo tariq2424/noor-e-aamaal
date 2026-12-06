@@ -2,7 +2,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { DatabaseBackup, Download, Info, Languages, Sparkles } from "lucide-react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../../db/db";
-import { updateProfile, CITY_MAX, NAME_MAX } from "../../db/profile";
+import { removeProfile, updateProfile, CITY_MAX, NAME_MAX } from "../../db/profile";
 import Avatar from "../../components/Avatar";
 import { usePreview } from "../profile/PreviewContext";
 import { useI18n, type Language } from "../../i18n";
@@ -43,6 +43,7 @@ export default function SettingsPage() {
   // Profile card: naam/shehar badalna (member ka naam bhi saath badalta hai)
   const me = useLiveQuery(() => db.members.filter((m) => m.isSelf === true).first());
   const [editing, setEditing] = useState(false);
+  const [askRemove, setAskRemove] = useState(false);
   const [pName, setPName] = useState("");
   const [pCity, setPCity] = useState("");
   const [pErr, setPErr] = useState("");
@@ -132,6 +133,7 @@ export default function SettingsPage() {
       {me && (
         <Card>
           {!editing ? (
+            <>
             <div className="flex items-center gap-3">
               <Avatar name={me.name} />
               <div className="min-w-0 flex-1">
@@ -142,6 +144,10 @@ export default function SettingsPage() {
                 {t.profile.edit}
               </Button>
             </div>
+            <button onClick={() => setAskRemove(true)} className="mt-3 min-h-10 w-full rounded-xl border border-red-200 px-3 text-sm font-bold text-red-700 active:bg-red-50">
+              {t.profile.remove}
+            </button>
+            </>
           ) : (
             <div className="space-y-3">
               <label className="block">
@@ -212,6 +218,20 @@ export default function SettingsPage() {
           {bad && <p role="alert" className="break-words rounded-xl bg-red-50 p-3 font-bold text-red-700">{bad}</p>}
         </div>
       </Card>
+
+      {askRemove && (
+        <ConfirmDialog
+          title={t.profile.removeTitle}
+          text={t.profile.removeText}
+          yesLabel={t.profile.remove}
+          noLabel={t.members.cancel}
+          onYes={() => {
+            setAskRemove(false);
+            void removeProfile();
+          }}
+          onNo={() => setAskRemove(false)}
+        />
+      )}
 
       {pending && (
         <ConfirmDialog

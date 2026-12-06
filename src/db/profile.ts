@@ -33,3 +33,11 @@ export async function updateProfile(name: string, city: string): Promise<void> {
   const me = await getProfile();
   if (me) await db.members.update(me.id, { name: clean(name, NAME_MAX), city: clean(city, CITY_MAX) });
 }
+
+// Zimmedar ne app chhod di: profile hat jaati hai, par wo member list mein aam member ban kar rehti hain
+// aur unke records bane rehte hain (ghalti se data na ude). Naya zimmedar apna profile bana sakta hai.
+export async function removeProfile(): Promise<void> {
+  await db.members.toCollection().modify((m) => {
+    if (m.isSelf) delete m.isSelf;
+  });
+}

@@ -1,4 +1,4 @@
-// Safed dabba jisme har section ka content rehta hai.
+// safed card, har section isi me dikhta hai
 
 import type { ReactNode } from "react";
 

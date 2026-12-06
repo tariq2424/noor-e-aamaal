@@ -1,14 +1,7 @@
-// Back button par "dobara dabao to band hoga" (Android ka jaana-pehchana tareeka).
-// Web app khud ko script se band nahi kar sakti (installed app mein bhi nahi), isliye band karne ka kaam
-// phone ke asli back button se hi karwate hain:
-//  1. History hamesha [pehli entry, guard] rakhte hain (in-app links `replace` se chalte hain).
-//  2. Back dabane par hum pehli entry par pahunch jaate hain. Us entry ko abhi wale page ke URL se badal dete hain
-//     (page wahi rehta hai) aur "फिर से Back दबाएँ" ka sandesh dikhate hain.
-//  3. Ab hum history ki sabse pehli entry par hain, isliye 3 second mein dobara Back dabane par phone khud app band karta hai.
-//  4. Koi dobara nahi dabata to sandesh hat'ta hai aur guard wapas daal dete hain.
-// Agar is beech user kisi page par jaata hai, to bhi guard turant wapas aa jaata hai.
-// Popstate ko hum router se PEHLE pakadte hain (module khulte hi listener lagta hai) aur router ko khabar hi nahi
-// dete. Isliye back dabane par page dobara load/refresh jaisa nahi hota, sirf sandesh aata hai.
+// Back dabane par "dobara dabao" message.
+// Web app khud ko band nahi kar sakti, isliye pehle back par sirf message dikhate hain,
+// aur 3 sec ke andar dobara back dabe to phone ka asli back app band karta hai.
+// History me hamesha 2 entry rakhte hain (isliye saare links replace se chalte hain).
 
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
@@ -18,7 +11,7 @@ const WAIT_MS = 3000;
 let guardPushed = false;
 
 // Ye listener module ke import hote hi lagta hai, router ke mount hone se pehle. Isliye router ke listener se
-// pehle chalta hai aur stopImmediatePropagation se router tak back ki khabar jaati hi nahi.
+// ye listener router se pehle lagna chahiye, tabhi stopImmediatePropagation kaam karta hai
 let onBack: (() => void) | null = null;
 window.addEventListener(
   "popstate",
@@ -56,7 +49,7 @@ export default function ExitGuard() {
       pushGuard();
     }
     onBack = () => {
-      // Hum history ki pehli entry par aa gaye; uska URL abhi wale page ka kar dete hain (page ko chhue bina).
+      // pehli entry ka url abhi ke page jaisa kar do, page ko chhue bina
       window.history.replaceState(window.history.state, "", `#${lastGood.current}`);
       if (armedRef.current) return;
       armedRef.current = true;
@@ -73,7 +66,7 @@ export default function ExitGuard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Sandesh dikhte waqt user kisi aur page par gaya: guard wapas, sandesh band.
+  // message ke beech page badla to guard wapas
   useEffect(() => {
     if (armedRef.current) {
       disarm();

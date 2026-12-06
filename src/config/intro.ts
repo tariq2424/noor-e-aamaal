@@ -1,5 +1,4 @@
-// Intro (shuruaati screen) dikhana hai ya nahi, ye yahan yaad rehta hai.
-// Pehle se chalu hota hai. User Settings se band kar sakta hai.
+// intro on/off, localStorage me yaad rehta hai
 
 const KEY = "noor-intro";
 
@@ -15,6 +14,6 @@ export function setIntroOn(on: boolean) {
   try {
     localStorage.setItem(KEY, on ? "on" : "off");
   } catch {
-    // Save na ho to koi baat nahi, agli baar phir intro dikhega.
+    // ignore
   }
 }

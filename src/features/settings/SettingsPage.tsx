@@ -24,7 +24,7 @@ const languages: { code: Language; label: string }[] = [
   { code: "en", label: "English" },
 ];
 
-// Card ka title: gol sunehri icon ke saath
+// card heading, icon ke saath
 function Heading({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
     <h3 className="flex items-center gap-2 font-bold">
@@ -40,7 +40,7 @@ export default function SettingsPage() {
   const { guard } = usePreview();
   const [intro, setIntro] = useState(isIntroOn);
 
-  // Profile card: naam/shehar badalna (member ka naam bhi saath badalta hai)
+  // profile edit (member ka naam bhi badalta hai)
   const me = useLiveQuery(() => db.members.filter((m) => m.isSelf === true).first());
   const [editing, setEditing] = useState(false);
   const [askRemove, setAskRemove] = useState(false);
@@ -69,10 +69,10 @@ export default function SettingsPage() {
   const [msg, setMsg] = useState("");
   const [bad, setBad] = useState("");
   const [last, setLast] = useState(lastBackupAt);
-  // Share ka button tab dikhao jab browser file share kar sake
+  // share button sirf jab browser file share kar sake
   const [canShare] = useState(() => {
     try {
-      // share menu sirf phone/tablet par; computer par seedha file download hoti hai
+      // share menu sirf phone/tablet par, computer par download
       if (!/android|iphone|ipad|ipod/i.test(navigator.userAgent)) return false;
       return canShareFile(new File(["{}"], "a.json", { type: "application/json" }));
     } catch {
@@ -86,7 +86,7 @@ export default function SettingsPage() {
     return { file: new File([JSON.stringify(data)], name, { type: "application/json" }), name };
   }
 
-  // Phone par share menu (WhatsApp, Drive...) khulta hai; computer par file seedha download hoti hai.
+  // phone: share menu (WhatsApp, Drive), computer: download
   async function backUp() {
     if (!guard()) return;
     setBad("");
@@ -95,7 +95,7 @@ export default function SettingsPage() {
       if (canShare) await navigator.share({ files: [file], title: name });
       else download(file, name);
     } catch {
-      return; // share menu band kar diya
+      return; // share band kiya
     }
     markBackupDone();
     setLast(lastBackupAt());

@@ -1,5 +1,4 @@
-// Har screen ka dhaancha: upar hara header, beech mein screen, neeche 3 bade button.
-// Phone par ek column, bade screen (tablet/desktop) par chaudi jagah.
+// har page ka frame: upar header, beech me page, neeche nav
 
 import { useEffect } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -17,7 +16,7 @@ export default function Layout() {
   const { preview, startProfile } = usePreview();
   const me = useLiveQuery(() => db.members.filter((m) => m.isSelf === true).first());
 
-  // Screen badalne par page hamesha upar se dikhe.
+  // page badalne par upar scroll
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);

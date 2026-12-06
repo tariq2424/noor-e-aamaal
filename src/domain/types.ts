@@ -1,8 +1,8 @@
-// Poore app mein use hone wale type. "monthKey" hamesha "2027-01" jaisa text hota hai.
+// shared types. monthKey hamesha "2027-01" jaisa text
 
 export type MonthKey = string;
 
-// Ek hafte ka slot: Shanivar se shuru, mahine ke aakhir par kata hua.
+// ek hafte ka slot (Shanivar se)
 export interface WeekSlot {
   number: number; // 1, 2, 3 ...
   start: string; // "2027-01-02"
@@ -16,16 +16,16 @@ export interface Member {
   active: boolean;
   joinedMonth: MonthKey; // is mahine se tracking shuru
   createdAt: number;
-  // Profile: jo zimmedar app chalati hain wo khud bhi ek member hain. Sirf unhi par isSelf hota hai.
+  // profile wale member par hi isSelf
   isSelf?: boolean;
   city?: string;
 }
 
-// Chaar amal. khamosh aur nekAmal mahine mein ek baar, muzakra aur risala har hafte.
+// khamosh / nekAmal monthly, muzakra / risala weekly
 export type Activity = "khamosh" | "muzakra" | "risala" | "nekAmal";
 export type WeeklyActivity = "muzakra" | "risala";
 
-// Ek member ka ek mahine ka record. Sirf wahi likha jaata hai jo "ho gaya"; baaki khaali.
+// ek member ka ek mahine ka record, sirf wahi jo ho gaya
 export interface MonthRecord {
   id: string; // "2027-01|<memberId>"
   monthKey: MonthKey;

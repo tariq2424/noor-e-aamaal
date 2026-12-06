@@ -1,5 +1,4 @@
-// Report: mahine ka saar ek sundar kagaz ki tarah dikhta hai. Wahan se tasveer (PNG), PDF save ya share kar sakte hain.
-// Ek chhota preview dikhta hai (screen ke hisaab se chhota), asli saaf copy parde ke peeche alag banti hai.
+// report: preview aur save / share buttons
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
@@ -53,7 +52,7 @@ export default function ReportPage() {
     qr,
   };
 
-  // Preview ko screen ki chaudai mein fit karna.
+  // preview ko screen me fit karo
   const [box, setBox] = useState<HTMLDivElement | null>(null);
   const [scale, setScale] = useState(0.3);
   useEffect(() => {
@@ -91,7 +90,7 @@ export default function ReportPage() {
         }
       }
     } catch (e) {
-      // Share band karne par AbortError aata hai, wo galti nahi hai.
+      // share cancel karne par AbortError aata hai, ignore
       if (!(e instanceof DOMException && e.name === "AbortError")) setFailed(true);
     } finally {
       setBusy("");
@@ -131,7 +130,7 @@ export default function ReportPage() {
           {failed && <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-800">{t.report.failed}</p>}
 
 
-          {/* Preview: asli kagaz chhota karke dikhaya jaata hai */}
+          {/* preview */}
           <div ref={setBox} className="w-full overflow-hidden rounded-xl border border-gold/40 shadow-md shadow-[#052a1e]/10">
             <div style={{ width: SHEET_W * scale, height: SHEET_H * pageCount * scale }}>
               <div style={{ width: SHEET_W, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
@@ -140,7 +139,7 @@ export default function ReportPage() {
             </div>
           </div>
 
-          {/* Saaf copy, screen se bahar: tasveer/PDF isi se banti hai */}
+          {/* offscreen copy, PNG/PDF isi se banta hai */}
           <div aria-hidden="true" style={{ position: "fixed", left: -20000, top: 0, width: SHEET_W, pointerEvents: "none" }}>
             <div ref={captureRef}>
               <ReportSheet data={data} />

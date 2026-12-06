@@ -26,11 +26,11 @@ export default function App() {
 
 function AppBody({ profileCount }: { profileCount: number | undefined }) {
   const { skipped, skip } = usePreview();
-  // Splash ke peeche app pehle se load hota rehta hai, isliye splash ke baad foran khulta hai.
+  // splash ke peeche app load hota rehta hai
   const [showSplash, setShowSplash] = useState(isIntroOn);
   const hideSplash = useCallback(() => setShowSplash(false), []);
 
-  // index.html ka hara "boot" parda: intro dikhe ya database padha jaa chuka ho, tab hat jaata hai.
+  // index.html ka green cover hatao
   useEffect(() => {
     if (showSplash || profileCount !== undefined) document.getElementById("boot")?.remove();
   }, [showSplash, profileCount]);
@@ -39,7 +39,7 @@ function AppBody({ profileCount }: { profileCount: number | undefined }) {
     <>
       {showSplash && <Splash onDone={hideSplash} />}
       <ExitGuard />
-      {/* Intro chalte waqt dashboard dikhna nahi chahiye, par peeche load hota rehta hai */}
+      {/* splash ke dauraan app chhupa rehta hai */}
       <div style={showSplash ? { visibility: "hidden" } : undefined}>
       {profileCount === 0 && !skipped ? (
         <ProfileSetup onSkip={skip} />

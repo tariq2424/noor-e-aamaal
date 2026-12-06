@@ -1,4 +1,4 @@
-// Poore app ka ek hi button. Teen roop: primary (hara), secondary (safed), danger (laal kinara).
+// primary / secondary / danger button
 
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 

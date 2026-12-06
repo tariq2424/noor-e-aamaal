@@ -1,5 +1,4 @@
-// Screen ki chaudai ke hisaab se true/false batata hai (jaise "bada screen hai ya nahi").
-// Isse hum phone par alag design aur bade screen par alag design dikha sakte hain.
+// screen width ke hisaab se true/false
 
 import { useEffect, useState } from "react";
 
@@ -12,7 +11,7 @@ export function useMediaQuery(query: string): boolean {
     const mq = window.matchMedia(query);
     const onChange = () => setMatches(mq.matches);
     onChange();
-    // Purane browser mein addEventListener nahi hota, addListener hota hai.
+    // purane browser me addListener
     if (mq.addEventListener) mq.addEventListener("change", onChange);
     else mq.addListener(onChange);
     return () => {

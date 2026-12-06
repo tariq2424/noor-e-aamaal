@@ -1,4 +1,4 @@
-// Backup/restore ka database kaam. Screen sirf "backup lo" / "file se wapas lo" bulati hai.
+// backup / restore ke db kaam
 
 import { db } from "./db";
 import { buildBackup, parseBackup, type BackupFile, type ParseResult } from "../domain/backup";
@@ -14,7 +14,7 @@ export function readFile(file: File): Promise<ParseResult> {
   return file.text().then(parseBackup, () => ({ ok: false, reason: "notJson" }) as ParseResult);
 }
 
-// Restore: purana data hata kar file ka data lagta hai, ek hi transaction mein (beech mein fail ho to purana wahin rehta hai).
+// restore ek transaction me (beech me fail ho to purana data bacha rehta hai)
 export async function restoreBackup(data: BackupFile): Promise<void> {
   await db.transaction("rw", db.members, db.records, async () => {
     await db.members.clear();
@@ -36,6 +36,6 @@ export function markBackupDone(): void {
   try {
     localStorage.setItem(LAST_KEY, new Date().toISOString());
   } catch {
-    /* na ho paya to koi baat nahi */
+    /* ignore */
   }
 }

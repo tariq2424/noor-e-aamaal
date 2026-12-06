@@ -1,6 +1,5 @@
-// Hindi ke shabd aam bol-chaal wale rakhe hain (Urdu jaisi Hindi), bhaari kitabi Hindi nahi.
-// Ye Islami app hai (mard aur aurat dono ke liye): jis Hindi shabd ka matlab ajeeb ya bura nikal sakta ho, uski jagah
-// English shabd Hindi mein likhte hain (jaise active -> एक्टिव).
+// Hindi simple rakhi hai (Urdu jaisi). Jin shabdon ka matlab ajeeb nikal sakta hai, unki jagah
+// English shabd Devanagari me (jaise active -> एक्टिव).
 
 export const hi = {
   appName: "नूर-ए-आमाल",

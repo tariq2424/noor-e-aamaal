@@ -1,4 +1,4 @@
-// "सेव हो गया" jaisa chhota hara sandesh.
+// chhota hara 'saved' message
 
 export default function Notice({ text }: { text: string }) {
   if (!text) return null;

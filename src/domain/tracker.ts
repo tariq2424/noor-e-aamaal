@@ -1,4 +1,4 @@
-// Tracker ka hisaab (bina database ke, sirf function). Isliye aasaani se test ho jaata hai.
+// tracker ka hisaab (pure functions, test aasaan)
 
 import type { Activity, MonthKey, MonthRecord, WeekSlot, WeeklyActivity } from "./types";
 
@@ -13,7 +13,7 @@ export function emptyRecord(monthKey: MonthKey, memberId: string): MonthRecord {
 
 export const isWeekly = (a: Activity): a is WeeklyActivity => a === "muzakra" || a === "risala";
 
-// Is activity ka (is hafte ka) kaam ho gaya? Monthly activity mein week ki zaroorat nahi.
+// ye kaam ho gaya? (monthly me week nahi lagta)
 export function isDone(rec: MonthRecord | undefined, activity: Activity, week = 0): boolean {
   if (!rec) return false;
   if (activity === "khamosh") return rec.khamosh;
@@ -21,7 +21,7 @@ export function isDone(rec: MonthRecord | undefined, activity: Activity, week = 
   return rec[activity].includes(week);
 }
 
-// Ek jagah par tap: ho gaya <-> baaki. Purana record chhedte nahi, naya wapas dete hain.
+// tap: ho gaya <-> baaki, naya record wapas dete hain
 export function toggled(rec: MonthRecord, activity: Activity, week = 0): MonthRecord {
   if (activity === "khamosh") return { ...rec, khamosh: !rec.khamosh };
   if (activity === "nekAmal") return { ...rec, nekAmal: !rec.nekAmal };
@@ -37,7 +37,7 @@ export interface Counts {
   risala: number;
 }
 
-// Ginti: sirf is mahine ke hafton (1..slots.length) ke number ginte hain.
+// sirf is mahine ke hafte ginte hain
 export function countsOf(rec: MonthRecord | undefined, slots: WeekSlot[]): Counts {
   const inMonth = (list: number[]) => list.filter((w) => w >= 1 && w <= slots.length).length;
   return {
@@ -48,13 +48,13 @@ export function countsOf(rec: MonthRecord | undefined, slots: WeekSlot[]): Count
   };
 }
 
-// Kul ginti: ek member ke kitne kaam hue, aur kitne hone the.
+// ek member ka kul
 export function memberTotal(rec: MonthRecord | undefined, slots: WeekSlot[]): { done: number; of: number } {
   const c = countsOf(rec, slots);
   return { done: c.khamosh + c.nekAmal + c.muzakra + c.risala, of: 2 + 2 * slots.length };
 }
 
-// Ek activity (ek hafte ya poore mahine) mein kitne members ne kiya.
+// kitne members ne kiya
 export function doneByMembers(records: Map<string, MonthRecord>, memberIds: string[], activity: Activity, week = 0): number {
   return memberIds.filter((id) => isDone(records.get(id), activity, week)).length;
 }

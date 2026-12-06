@@ -1,10 +1,9 @@
-// Report ke pages ko tasveer / PDF mein badalna. HTML ko hi capture karte hain, isliye Hindi sahi aata hai.
-// Phone ki memory bachane ke liye pages ek ek karke banate hain.
+// report ko PNG / PDF me badalna. HTML hi capture hota hai, isliye Hindi sahi aata hai
 
 import { toCanvas } from "html-to-image";
 import { SHEET_H, SHEET_W } from "./ReportSheet";
 
-const RATIO = 2; // 2246 x 1588: chhapne aur WhatsApp ke liye saaf, J2 par bhi chal jaata hai
+const RATIO = 2; // 2246 x 1588 px, WhatsApp aur print ke liye saaf
 
 function pageNodes(root: HTMLElement): HTMLElement[] {
   return Array.from(root.querySelectorAll<HTMLElement>("[data-report-page]"));
@@ -18,7 +17,7 @@ function toBlob(canvas: HTMLCanvasElement, type: string, quality?: number): Prom
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("blob"))), type, quality));
 }
 
-// Saare pages ek ke neeche ek jodkar ek hi PNG.
+// sab pages jodkar ek PNG
 export async function makePng(root: HTMLElement): Promise<Blob> {
   const nodes = pageNodes(root);
   const out = document.createElement("canvas");
@@ -29,14 +28,14 @@ export async function makePng(root: HTMLElement): Promise<Blob> {
   for (let i = 0; i < nodes.length; i++) {
     const c = await pageCanvas(nodes[i]);
     ctx.drawImage(c, 0, i * SHEET_H * RATIO);
-    c.width = 0; // memory wapas
+    c.width = 0; // memory free
   }
   return toBlob(out, "image/png");
 }
 
-// Har page PDF ka ek A4 (lete hue) page.
+// har page A4 landscape
 export async function makePdf(root: HTMLElement): Promise<Blob> {
-  const { jsPDF } = await import("jspdf"); // bhaari library, sirf zarurat par load hoti hai
+  const { jsPDF } = await import("jspdf"); // jspdf bhaari hai, isliye zarurat par hi load
   const nodes = pageNodes(root);
   const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4", compress: true });
   for (let i = 0; i < nodes.length; i++) {
@@ -59,7 +58,7 @@ export function download(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
-// WhatsApp jaise ऐप mein seedha bhejne ke liye (jahan browser support kare).
+// share (jahan browser kare)
 export function canShareFile(file: File): boolean {
   const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
   return typeof nav.share === "function" && typeof nav.canShare === "function" && nav.canShare({ files: [file] });

@@ -1,4 +1,4 @@
-// Nayi member jodne ya purani ka naam/note badalne ka chhota form.
+// member add / edit form
 
 import { useState, type FormEvent } from "react";
 import { addMember, updateMember } from "../../db/members";
@@ -7,7 +7,7 @@ import { useI18n } from "../../i18n";
 import type { Member } from "../../domain/types";
 
 interface Props {
-  member?: Member; // diya ho to "badalna", nahi to "jodna"
+  member?: Member; // diya ho to edit, nahi to add
   onDone: () => void;
   onCancel: () => void;
 }

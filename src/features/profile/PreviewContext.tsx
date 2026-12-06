@@ -1,6 +1,4 @@
-// Bina profile ke "sirf dekho" mode. Skip dabane par app khulta hai par kuch save nahi hota:
-// member jodna aur backup lena "pehle profile banao" kehkar ruk jaata hai.
-// Skip yaad rakha jaata hai (dobara kholne par seedha Home), jab tak profile nahi banti.
+// profile ke bina sirf-dekho mode (Skip). Member add aur backup par rok lagti hai
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import ConfirmDialog from "../../components/ConfirmDialog";
@@ -18,10 +16,10 @@ function readSkipped(): boolean {
 
 interface Value {
   skipped: boolean;
-  preview: boolean; // skip kiya hua aur profile abhi nahi hai
+  preview: boolean; // skip kiya, profile nahi
   skip: () => void;
-  startProfile: () => void; // "Profile banao": skip hatao, setup screen wapas
-  guard: () => boolean; // true = aage badho; false = dialog dikha diya
+  startProfile: () => void; // skip hatao, setup screen wapas
+  guard: () => boolean; // true = aage badho, false = dialog dikha diya
 }
 
 const Ctx = createContext<Value>({ skipped: false, preview: false, skip: () => {}, startProfile: () => {}, guard: () => true });
@@ -38,7 +36,7 @@ export function PreviewProvider({ hasProfile, children }: { hasProfile: boolean 
       if (v) localStorage.setItem(KEY, "1");
       else localStorage.removeItem(KEY);
     } catch {
-      /* yaad na rahe to bas har baar setup screen aayegi */
+      /* ignore */
     }
   };
   const skip = useCallback(() => {
@@ -51,7 +49,7 @@ export function PreviewProvider({ hasProfile, children }: { hasProfile: boolean 
     setAsk(false);
   }, []);
 
-  // Profile ban gayi: purana skip bhool jao (taaki baad mein restore se profile hate to setup phir aaye).
+  // profile ban gayi to purana skip hata do
   useEffect(() => {
     if (hasProfile === true && skipped) {
       store(false);

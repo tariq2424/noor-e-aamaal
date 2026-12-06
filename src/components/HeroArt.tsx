@@ -1,4 +1,4 @@
-// Har page ke header ke daayen kone mein 3D model (Kaaba + Masjid-e-Nabawi).
+// header ke daayen kone ka logo
 import model from "../assets/images/haramain-3d.webp";
 
 export default function HeroArt() {

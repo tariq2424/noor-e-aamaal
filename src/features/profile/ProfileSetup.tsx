@@ -1,6 +1,5 @@
-// Pehli baar (intro ke baad): zimmedar apna naam aur shehar likhti hain. Wo apne aap member bhi ban jaati hain.
-// Agar pehle se members hain (jaise test ke waqt khud ko jod liya tha), to list se apna naam chun sakti hain,
-// taaki koi member do baar na bane.
+// pehli baar: naam aur shehar. Member bhi apne aap ban jaata hai.
+// Pehle se members hon to list se apna naam chun sakte hain (double nahi banega).
 
 import { useState, type FormEvent } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -38,7 +37,7 @@ export default function ProfileSetup({ onSkip }: { onSkip: () => void }) {
     }
     if (pickedId) await adoptProfile(pickedId, name, city);
     else await createProfile(name, city);
-    // Ab App ka gate (profile maujood hai) apne aap Home dikha dega.
+    // profile ban gayi, App.tsx ab Home dikha dega
   }
 
   const inputClass = "min-h-12 w-full rounded-xl border border-ink/20 bg-white px-3 outline-none focus:border-emerald-main";

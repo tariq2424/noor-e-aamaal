@@ -1,5 +1,4 @@
-// Capsule jaisa ON/OFF switch. Rang ke saath ON/OFF likha bhi rehta hai.
-// Gol safed knob flex se beech mein rakha hai (upar-neeche barabar), sirf side mein sarakta hai.
+// ON/OFF switch, rang ke saath text bhi
 
 export default function Switch({ on, onChange, label }: { on: boolean; onChange: () => void; label: string }) {
   return (

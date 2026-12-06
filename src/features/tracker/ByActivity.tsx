@@ -1,4 +1,4 @@
-// "Aamaal ke hisaab se": ek amal (aur weekly ho to ek hafta) chuno, phir saare members par tap karo.
+// ek amal (aur hafta) chuno, phir members par tap karo
 
 import { useState } from "react";
 import { useI18n } from "../../i18n";
@@ -16,7 +16,7 @@ const dayOf = (date: string) => Number(date.slice(8));
 export default function ByActivity({ monthKey, slots, members, records }: TrackerProps) {
   const { t } = useI18n();
   const [activity, setActivity] = useState<Activity>("khamosh");
-  // Agar ye chalta hua mahina hai to aaj ka hafta pehle se chuna hota hai.
+  // chalte mahine me aaj ka hafta pehle se chuna
   const today = todayString();
   const [week, setWeek] = useState(slots.find((s) => today >= s.start && today <= s.end)?.number ?? 1);
   const weekly = isWeekly(activity);
@@ -29,7 +29,7 @@ export default function ByActivity({ monthKey, slots, members, records }: Tracke
 
   return (
     <div className="space-y-4">
-      {/* Amal chuno */}
+      {/* amal */}
       <div className="grid grid-cols-2 gap-2">
         {ACTIVITIES.map((a) => (
           <button
@@ -51,7 +51,7 @@ export default function ByActivity({ monthKey, slots, members, records }: Tracke
         ))}
       </div>
 
-      {/* Hafta chuno (sirf weekly amal mein) */}
+      {/* hafta (sirf weekly) */}
       {weekly && (
         <div>
           <p className="mb-2 text-sm font-bold text-emerald-main">{t.tracker.chooseWeek}</p>
@@ -78,7 +78,7 @@ export default function ByActivity({ monthKey, slots, members, records }: Tracke
         </div>
       )}
 
-      {/* Kitne ho gaye */}
+      {/* kitne ho gaye */}
       <Card>
         <div className="flex items-end justify-between">
           <p className="text-ink/70">{t.tracker.done}</p>
@@ -92,7 +92,7 @@ export default function ByActivity({ monthKey, slots, members, records }: Tracke
       </Card>
 
 
-      {/* Members ki list */}
+      {/* members */}
       <ul className="grid grid-cols-[minmax(0,1fr)] gap-2 md:grid-cols-2">
         {members.map((m) => {
           const on = isDone(records.get(m.id), activity, w);

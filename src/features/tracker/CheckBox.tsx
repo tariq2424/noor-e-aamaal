@@ -1,5 +1,4 @@
-// Tracker ka bada tap wala dabba: ho gaya (hara, tick) ya baaki (khaali).
-// Rang ke saath tick bhi dikhta hai, taaki sirf rang se samajhna na pade.
+// tracker ka tap box, rang ke saath tick bhi
 
 import { Check } from "lucide-react";
 

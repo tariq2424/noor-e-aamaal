@@ -1,5 +1,4 @@
-// App ke rang aur font. Tailwind 3 isliye liya hai ki Samsung Internet 20 jaise purane browser par bhi
-// rang aur transparency bilkul sahi dikhein.
+// app ke rang aur font. Tailwind 3 isliye ki purane browser (Samsung Internet 20) par rang sahi dikhein.
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],

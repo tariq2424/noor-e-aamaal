@@ -1,7 +1,4 @@
-// Report ka "kagaz": A4 lete hue (landscape) size ke fixed pages, bilkul app ki theme mein
-// (hara header, sunehri line, jaali, 3D model). Yahi HTML tasveer aur PDF dono mein badla jaata hai,
-// isliye Hindi/English dono bina bigde aate hain.
-// Sab size pixel mein pakke hain (1123 x 794), screen ke size se isko koi matlab nahi.
+// report ka A4 landscape page (1123 x 794 px). Isi HTML se PNG aur PDF dono bante hain
 
 import { Check, X } from "lucide-react";
 import model from "../../assets/images/haramain-3d.webp";
@@ -24,17 +21,17 @@ const LINE = "rgba(184,145,47,.38)";
 
 export interface ReportData {
   t: Dictionary;
-  monthLabel: string; // "January 2027"
+  monthLabel: string; // jaise "January 2027"
   slots: WeekSlot[];
   members: Member[];
   records: Map<string, MonthRecord>;
   summary: MonthSummary;
-  qr: string | null; // QR ki tasveer (data URL), link na ho to null
+  qr: string | null; // QR (data URL), link na ho to null
 }
 
 const RED = "#c0392b";
 
-// Ho gaya: hara tick. Nahi hua: laal cross (report mein khaali nahi chhodte).
+// hara tick / laal cross
 function Mark({ on, label, size }: { on: boolean; label: string; size: number }) {
   return (
     <div
@@ -198,7 +195,7 @@ export default function ReportSheet({ data }: { data: ReportData }) {
       {pages.map((rows, pi) => {
         const first = pi === 0;
         const last = pi === pages.length - 1;
-        // Jagah ke hisaab se line ki unchai: kam member ho to line lambi (page bhara dikhe), zyada ho to kam se kam 48.
+        // kam member to row lambi (page bhara dikhe), warna kam se kam 48
         const avail = first ? 388 : 542;
         const rowH = Math.max(48, Math.min(110, Math.floor((avail - (last ? 48 : 0)) / Math.max(rows.length, 1))));
         const mk = Math.max(30, Math.min(38, rowH - 18));

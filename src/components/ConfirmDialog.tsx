@@ -1,4 +1,4 @@
-// "Pakka?" poochhne wala dabba. Hatane jaise kaam se pehle use hota hai.
+// confirm popup, delete jaise kaam se pehle
 
 import { createPortal } from "react-dom";
 import Button from "./Button";
@@ -10,11 +10,11 @@ interface Props {
   noLabel: string;
   onYes: () => void;
   onNo: () => void;
-  safe?: boolean; // hara 'haan' button (hatane jaise khatre wala kaam na ho to)
+  safe?: boolean; // hara button (delete jaisa khatre wala na ho to)
 }
 
 export default function ConfirmDialog({ title, text, yesLabel, noLabel, onYes, onNo, safe }: Props) {
-  // body mein lagate hain, taaki kisi card ki animation/transform ise apne andar na jakde
+  // portal se body me, warna card ki animation ise pakad leti hai
   return createPortal(
     <div className="dlg-back fixed inset-0 z-20 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
       <div className="dlg-card w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">

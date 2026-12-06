@@ -1,4 +1,4 @@
-// Naam ke pehle akshar wala gol nishaan (member ke card par).
+// naam ka pehla akshar, gol me
 
 export default function Avatar({ name }: { name: string }) {
   const letter = Array.from(name.trim())[0] ?? "?";

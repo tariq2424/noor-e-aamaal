@@ -1,8 +1,4 @@
-// Tracker: ek mahine ka hisaab. Upar se mahina badal sakte hain (shuruaat ke mahine se aaj tak).
-// Do tarah se dekh sakte hain:
-//  1. Member ke hisaab se: poori table, ek member ki saari ginti ek hi line mein.
-//  2. Aamaal ke hisaab se: ek amal chuno, saare members ki list, tap karke "ho gaya".
-// Dono ek hi database record se chalte hain, isliye ek jagah badlo to dusri mein bhi badal jaata hai.
+// tracker: ek mahina, member ke hisaab se ya amal ke hisaab se dekho
 
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
@@ -23,7 +19,7 @@ import { useMediaQuery } from "../../hooks/useMediaQuery";
 type View = "activity" | "member";
 const VIEW_KEY = "noor-tracker-view";
 
-// Pichli baar jo view chuna tha wahi yaad rehta hai. Pehli baar "member" khulta hai.
+// pichla chuna hua view yaad rehta hai
 function savedView(): View {
   try {
     return localStorage.getItem(VIEW_KEY) === "activity" ? "activity" : "member";
@@ -36,7 +32,7 @@ export default function TrackerPage() {
   const { t } = useI18n();
   const [view, setViewState] = useState<View>(savedView);
   const [params, setParams] = useSearchParams();
-  // 1024px se chaudi screen par poori table, usse chhoti (phone/tablet) par har member ka card.
+  // 1024px se upar table, neeche cards
   const wide = useMediaQuery("(min-width: 1024px)");
 
   function setView(v: View) {
@@ -44,11 +40,11 @@ export default function TrackerPage() {
     try {
       localStorage.setItem(VIEW_KEY, v);
     } catch {
-      // Save na ho to koi baat nahi.
+      // ignore
     }
   }
 
-  // Kaun sa mahina: address mein ?month=2027-01 ho to wahi (agar hadd ke andar), warna aaj ka mahina.
+  // ?month=2027-01 ho to wahi (limit ke andar), warna aaj ka mahina
   const currentKey = trackingMonthKey(START_MONTH);
   const asked = params.get("month");
   const validAsk = asked && /^\d{4}-\d{2}$/.test(asked) && asked >= START_MONTH && asked <= currentKey;
@@ -94,7 +90,7 @@ export default function TrackerPage() {
         </Link>
       </div>
 
-      {/* Mahina badalne ki patti */}
+      {/* month bar */}
       <div className="flex items-center justify-between gap-2">
         <button className={arrow} onClick={() => goMonth(-1)} disabled={!canPrev} aria-label={t.tracker.prevMonth}>
           <ChevronLeft size={22} aria-hidden="true" />
@@ -117,7 +113,7 @@ export default function TrackerPage() {
         </button>
       </div>
 
-      {/* Do dekhne ke tareeke */}
+      {/* view toggle */}
       <div className="grid grid-cols-2 gap-1 rounded-full border border-gold/40 bg-white p-1" role="tablist">
         {tabs.map(({ id, label }) => (
           <button

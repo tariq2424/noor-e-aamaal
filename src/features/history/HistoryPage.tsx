@@ -1,5 +1,4 @@
-// History: shuruaat se aaj tak ke saare mahine, naya pehle. Har mahine ka saar ek card mein.
-// Card dabane par us mahine ka tracker khulta hai (dekhne aur badalne ke liye).
+// purane mahino ki list, card dabao to us mahine ka tracker khulta hai
 
 import { useMemo } from "react";
 import { Link } from "react-router";

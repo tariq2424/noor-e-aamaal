@@ -1,5 +1,4 @@
-// Zabaan badalne ka intezaam. Sirf Hindi (default) aur English hain.
-// Zabaan badalne se saved record par koi asar nahi padta, sirf screen ke shabd badalte hain.
+// language switch (Hindi / English). Sirf screen ke shabd badalte hain, data nahi
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode, useEffect } from "react";
 import { hi, type Dictionary } from "./hi";
@@ -15,7 +14,7 @@ function readSavedLanguage(): Language {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === "en" || saved === "hi") return saved;
   } catch {
-    // Storage band ho to default Hindi.
+    // storage band ho to default
   }
   return "en";
 }
@@ -37,11 +36,11 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {
-      // Save na ho paye to bhi is session mein zabaan badli rehti hai.
+      // save na ho to bhi is session me chalegi
     }
   }, []);
 
-  // Shuru mein bhi aur zabaan badalne par bhi: page ki lang aur tab ka naam sahi rahe (Hindi font aur screen reader ke liye)
+  // lang aur tab title set karo (Hindi font aur screen reader ke liye)
   useEffect(() => {
     document.documentElement.lang = language;
     document.title = dictionaries[language].appName;

@@ -1,4 +1,4 @@
-// Chhota Gumbad-e-Khazra ka nishaan. Page ke title ke saath aur khali screen par lagta hai.
+// chhota gumbad icon
 
 export default function DomeEmblem({ size = 28 }: { size?: number }) {
   return (

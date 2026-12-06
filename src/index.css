@@ -20,24 +20,23 @@ html {
 
 body {
   margin: 0;
-  touch-action: manipulation; /* purane Android par tap ki der (300ms) nahi lagti */
+  touch-action: manipulation; /* tap delay nahi (purane android) */
   background-color: #fbf6e9;
   background-attachment: fixed;
-  /* bahut halka jaali design, taaki padhne mein dikkat na ho */
+  /* halki jaali, padhne me dikkat na ho */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 4l6 14 14 6-14 6-6 14-6-14L4 24l14-6z' fill='none' stroke='%23b8912f' stroke-opacity='.09'/%3E%3C/svg%3E");
   color: #1d2b24;
   font-size: 17px;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Bade tap target: har button kam se kam 48px ooncha */
+/* tap target kam se kam 48px */
 button,
 a {
   min-height: 48px;
 }
 
-/* ---- Splash ki animation ----
-   Sab kuch transform aur opacity se hota hai (phone ka GPU sambhal leta hai, purane phone par bhi halka). */
+/* splash animation (sirf transform / opacity, purane phone par halka) */
 @keyframes sp-in {
   from {
     opacity: 0;
@@ -56,7 +55,7 @@ a {
   }
 }
 
-/* Logo chhote se bada hokar saamne aata hai (halka sa uchhal ke saath tikta hai) */
+/* logo chhota se bada hokar aata hai */
 @keyframes sp-logo3d {
   0% {
     opacity: 0;
@@ -74,7 +73,7 @@ a {
   }
 }
 
-/* Aane ke baad bahut halka tairna (dheere dheere, jhatka nahi) */
+/* aane ke baad halka tairna */
 @keyframes sp-float {
   0%,
   100% {
@@ -106,7 +105,7 @@ a {
   animation-delay: var(--d, 0s);
 }
 
-/* Ek poora scene: apne time par aata hai (--in), apne time par chala jaata hai (--out) */
+/* ek scene: --in par aata, --out par jaata */
 .sp-scene {
   position: absolute;
   inset: 0;
@@ -132,7 +131,7 @@ a {
     sp-float 5s ease-in-out calc(var(--d, 0s) + 1.6s) infinite;
 }
 
-/* Gol logo: gehri parchhai aur sunehri chamak */
+/* logo: parchhai aur sunehri chamak */
 .sp-disc {
   position: relative;
   width: 100%;
@@ -172,7 +171,7 @@ a {
   animation: sp-shine 1.1s ease-in-out var(--d, 0s) both;
 }
 
-/* Logo ke peeche dhadakti sunehri roshni */
+/* logo ke peeche sunehri roshni */
 @keyframes sp-glow {
   0%,
   100% {
@@ -194,7 +193,7 @@ a {
   animation: sp-glow 3s ease-in-out var(--d, 0s) infinite;
 }
 
-/* "Animation kam karo" chuna ho: sirf scene 2, bina harkat ke */
+/* reduced motion: sirf scene 2, bina harkat */
 @media (prefers-reduced-motion: reduce) {
   .sp-in,
   .sp-logo-wrap,
@@ -207,13 +206,12 @@ a {
     animation: none;
   }
   .sp-s1,
-
   .sp-shine {
     display: none;
   }
 }
 
-/* Page badalte waqt halka fade aur upar ki taraf sarakna */
+/* page badalte waqt halka fade */
 @keyframes page-in {
   from {
     opacity: 0;
@@ -235,8 +233,7 @@ a {
   }
 }
 
-/* Skip button: seedha khade phone par neeche beech mein. Lete hue (kam height) phone par upar daayen kone mein,
-   taaki naam aur subtitle ke upar na aaye. */
+/* skip button: portrait me neeche beech me, landscape me upar daayen */
 .sp-skip {
   position: absolute;
   left: 50%;
@@ -256,15 +253,13 @@ a {
   }
 }
 
-
-/* ================= Phase 6: halki polish =================
-   Sab chhoti animation hain (transform/opacity), taaki purane phone par bhi smooth rahein. */
+/* chhoti animations (transform / opacity) */
 :focus-visible {
   outline: 3px solid #e2bf55;
   outline-offset: 2px;
 }
 
-/* Tick lagte hi chhota sa "pop" */
+/* tick pop */
 @keyframes tick-pop {
   0% { transform: scale(0.4); opacity: 0; }
   60% { transform: scale(1.2); opacity: 1; }
@@ -274,17 +269,17 @@ a {
   animation: tick-pop 0.28s ease-out both;
 }
 
-/* Pooche jaane wale dabbe ka khulna */
+/* dialog khulna */
 @keyframes dlg-back-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes dlg-card-in { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
 .dlg-back { animation: dlg-back-in 0.18s ease-out both; }
 .dlg-card { animation: dlg-card-in 0.24s ease-out both; }
 
-/* "Sev ho gaya" ka sandesh upar se utarta hai */
+/* saved message */
 @keyframes notice-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 .notice-in { animation: notice-in 0.25s ease-out both; }
 
-/* Cards ek ke baad ek halke se aate hain (pehle 8) */
+/* cards ek ke baad ek (pehle 8) */
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .stagger > * { animation: rise 0.38s ease-out backwards; }
 .stagger > *:nth-child(2) { animation-delay: 0.05s; }
@@ -295,7 +290,7 @@ a {
 .stagger > *:nth-child(7) { animation-delay: 0.3s; }
 .stagger > *:nth-child(n + 8) { animation-delay: 0.35s; }
 
-/* Jisne phone mein "animation kam karo" chuna hai, usko halki si bhi hilti cheez nahi */
+/* reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .stagger > *, .dlg-back, .dlg-card, .notice-in, [role="checkbox"][aria-checked="true"] svg { animation: none; }

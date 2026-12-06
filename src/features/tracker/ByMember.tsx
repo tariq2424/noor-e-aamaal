@@ -1,5 +1,4 @@
-// "Member ke hisaab se": poori table. Har member ki ek line, usmein chaaron amal aur har hafta.
-// Phone par table side mein sarakti hai, lekin member ka naam jagah par tika rehta hai (sticky).
+// table view: har member ki ek row. Naam sticky rehta hai
 
 import { useI18n } from "../../i18n";
 import { toggleActivity } from "../../db/records";
@@ -13,7 +12,7 @@ export default function ByMember({ monthKey, slots, members, records }: TrackerP
   const ids = members.map((m) => m.id);
   const weeks = slots.map((s) => s.number);
 
-  // Table ke column: (amal, hafta). Hafta 0 matlab "mahine mein ek baar".
+  // columns (amal, hafta). hafta 0 = monthly
   const names = t.tracker.activities;
   const cols: { activity: Activity; week: number; head: string; group: string }[] = [
     { activity: "khamosh", week: 0, head: "", group: names.khamosh },
@@ -45,7 +44,7 @@ export default function ByMember({ monthKey, slots, members, records }: TrackerP
                 <th
                   key={g.label}
                   colSpan={g.span}
-                  rowSpan={g.span === 1 ? 2 : 1} // mahine mein ek baar wale amal ke neeche hafte ka number nahi aata
+                  rowSpan={g.span === 1 ? 2 : 1} // monthly ke neeche hafta number nahi
                   className="min-w-[88px] px-2 py-2 text-center leading-tight"
                 >
                   {g.label}

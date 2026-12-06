@@ -1,5 +1,4 @@
-// Backup ki file: poora data ek JSON file mein. Sirf pure functions (database ko nahi chhoote),
-// taaki inka test ho sake. Restore karte waqt file ko pehle jaanchte hain, galat file se data kharab na ho.
+// backup file ka format aur jaanch (pure functions, database nahi chhoote)
 
 import type { Member, MonthRecord } from "./types";
 
@@ -63,7 +62,7 @@ export function parseBackup(text: string): ParseResult {
   if (!Array.isArray(raw.members) || !Array.isArray(raw.records)) return { ok: false, reason: "damaged" };
   if (!raw.members.every(validMember) || !raw.records.every(validRecord)) return { ok: false, reason: "damaged" };
   const ids = new Set((raw.members as Member[]).map((m) => m.id));
-  if (ids.size !== raw.members.length) return { ok: false, reason: "damaged" }; // do member ka ek id
+  if (ids.size !== raw.members.length) return { ok: false, reason: "damaged" }; // duplicate id
   return {
     ok: true,
     data: {
@@ -76,13 +75,13 @@ export function parseBackup(text: string): ParseResult {
   };
 }
 
-// File ka naam: "Noor-e-Aamaal backup 2027-01-20.json"
+// file ka naam
 export function backupFileName(now = new Date()): string {
   const p = (n: number) => String(n).padStart(2, "0");
   return `Noor-e-Aamaal backup ${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}.json`;
 }
 
-// Kitne din ho gaye pichhle backup ko (None = kabhi nahi liya)
+// pichhle backup ko kitne din hue (null = kabhi nahi)
 export function daysSince(iso: string | null, now = new Date()): number | null {
   if (!iso) return null;
   const t = Date.parse(iso);

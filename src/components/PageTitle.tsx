@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import DomeEmblem from "./DomeEmblem";
 
-// Har page ka title: chhote gumbad ke nishaan ke saath, neeche sunehri line.
+// page title, gumbad icon ke saath
 export default function PageTitle({ children }: { children: ReactNode }) {
   return (
     <div>

@@ -1,4 +1,4 @@
-// Members: jodna, naam badalna, faal/ghair-faal karna, hatana, aur naam se talash.
+// members: add, edit, active/inactive, delete, search
 
 import { useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";

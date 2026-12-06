@@ -1,6 +1,4 @@
-// Phone aur chhote tablet ke liye "Member ke hisaab se": har member ka ek card.
-// Card ke andar chaaron amal, aur weekly amal ke saare hafte ek hi line mein (side-scroll ki zaroorat nahi).
-// Bade screen par yahi cheez table ban jaati hai (ByMember.tsx).
+// phone / chhote tablet ke liye: har member ka ek card
 
 import { useI18n } from "../../i18n";
 import Avatar from "../../components/Avatar";
@@ -16,7 +14,7 @@ export default function MemberCards({ monthKey, slots, members, records }: Track
   const ids = members.map((m) => m.id);
   const weeks = slots.map((s) => s.number);
 
-  // Mahine mein ek baar wale amal: naam left mein, dabba right mein.
+  // monthly amal
   const monthlyRow = (m: { id: string; name: string }, activity: Activity) => (
     <div className="flex items-center justify-between gap-3 border-t border-gold/25 py-2">
       <span className="font-bold">{names[activity]}</span>
@@ -29,7 +27,7 @@ export default function MemberCards({ monthKey, slots, members, records }: Track
     </div>
   );
 
-  // Har hafte wale amal: naam upar, neeche hafta 1..N ke dabbe barabar baante hue.
+  // weekly amal
   const weeklyRow = (m: { id: string; name: string }, activity: "muzakra" | "risala") => (
     <div className="border-t border-gold/25 py-2">
       <p className="mb-1 font-bold">{names[activity]}</p>
@@ -89,7 +87,7 @@ export default function MemberCards({ monthKey, slots, members, records }: Track
         })}
       </ul>
 
-      {/* Sab members ko milakar */}
+      {/* total */}
       <div className="rounded-2xl border border-gold/40 bg-emerald-soft p-3">
         <p className="mb-1 font-bold text-emerald-main">{t.tracker.total}</p>
         {everyone.map((r) => (

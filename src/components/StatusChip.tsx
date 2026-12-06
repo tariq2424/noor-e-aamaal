@@ -1,5 +1,4 @@
-// Chhota goli jaisa label, jaise "एक्टिव" ya "इनएक्टिव".
-// Rang ke saath shabd bhi likha rehta hai, taaki sirf rang se matlab na samajhna pade.
+// active / inactive label (rang ke saath text bhi)
 
 export default function StatusChip({ on, label }: { on: boolean; label: string }) {
   return (

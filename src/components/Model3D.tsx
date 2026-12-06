@@ -1,5 +1,4 @@
-// Haramain ka 3D model (Kaaba + Masjid-e-Nabawi). Intro mein ghoom kar aata hai, peeche sunehri roshni aur chakra.
-// Ye tasveer hai (asli 3D file nahi), isliye tilt aur parchhai CSS se lagti hai: halka, purane phone par bhi chalta hai.
+// intro ka logo. Image hai (asli 3D nahi), tilt aur parchhai CSS se
 
 import model from "../assets/images/haramain-3d.webp";
 

@@ -1,5 +1,4 @@
-// Home: is mahine ka haal ek nazar mein. Hafte aur tareekhein calendar se aati hain,
-// ginti members aur tracker ke records se.
+// home: is mahine ka haal ek nazar me
 
 import { useMemo } from "react";
 import { Link } from "react-router";
@@ -33,7 +32,7 @@ export default function HomePage() {
   const currentWeek = slots.find((s) => todayStr >= s.start && todayStr <= s.end)?.number;
   const daysLeft = lastDay - today.getDate();
 
-  // undefined = abhi padh rahe hain (tab tak kuch nahi dikhate, taaki khaali Home ek pal ke liye na chamke)
+  // undefined = abhi load ho raha hai (khaali Home ek pal na chamke)
   const loadedMembers = useLiveQuery(() => db.members.toArray());
   const members: Member[] = loadedMembers ?? [];
   const rows = useLiveQuery(() => db.records.where("monthKey").equals(monthKey).toArray(), [monthKey], [] as MonthRecord[]);
@@ -41,7 +40,7 @@ export default function HomePage() {
   const active = members.filter((m) => m.active);
   const inactiveCount = members.length - active.length;
 
-  // Poore mahine ki ginti: active members ne kitne kaam kiye, kitne hone the.
+  // poore mahine ki ginti
   const progress = useMemo(() => {
     const byMember = new Map(rows.map((r) => [r.memberId, r]));
     let done = 0;
@@ -54,7 +53,7 @@ export default function HomePage() {
     return { done, of, percent: of ? Math.round((done / of) * 100) : 0 };
   }, [active, rows, slots]);
 
-  // Status ki chaar line. Weekly amal ke liye aaj ka hafta (mahina shuru na hua ho to hafta 1).
+  // 4 status lines. Weekly ke liye aaj ka hafta (mahina shuru na ho to hafta 1)
   const statusRows = useMemo(() => {
     const byMember = new Map(rows.map((r) => [r.memberId, r]));
     const ids = active.map((m) => m.id);
@@ -69,7 +68,7 @@ export default function HomePage() {
 
   return (
     <div className="stagger grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
-    {/* Mahine ka bada card: naam, din, hafte, ginti ki patti */}
+    {/* month card */}
     <div className="space-y-4 lg:col-start-1 lg:row-start-1">
     <section className="relative overflow-hidden rounded-2xl border-b-4 border-[#e2bf55] bg-gradient-to-br from-[#052a1e] via-emerald-deep to-[#0f7a4c] p-5 text-white shadow-lg shadow-[#052a1e]/30">
       <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-[#e2bf55]/20" />
@@ -118,7 +117,7 @@ export default function HomePage() {
       </Card>
     ) : (
       <>
-    {/* Members ki ginti */}
+    {/* members count */}
     <div className="grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-3">
       <Card>
         <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-soft text-emerald-main">
@@ -159,7 +158,7 @@ export default function HomePage() {
       </Card>
     ) : (
     <>
-    {/* Chaaron amal ka haal: monthly ka poore mahine ka, weekly ka aaj ke hafte ka. Dabane par Tracker khulta hai. */}
+    {/* activity status */}
     <Card className="lg:col-span-2 lg:row-start-3">
       <h2 className="mb-3 flex items-center gap-2 font-bold">
         <ClipboardCheck size={20} className="text-emerald-main" aria-hidden="true" />

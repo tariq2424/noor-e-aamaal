@@ -24,7 +24,7 @@ export const en: Dictionary = {
     notCreated: "Profile not created",
     remove: "Delete profile",
     removeTitle: "Delete profile?",
-    removeText: "You will stay in Members as a normal member and all records are kept. A new person can then create a profile.",
+    removeText: "Your profile will be removed. You stay in Members and your records are kept.",
     saved: "Profile saved.",
   },
   exit: { toast: "Press back again to exit" },

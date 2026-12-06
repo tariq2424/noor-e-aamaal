@@ -12,7 +12,7 @@ function newId(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 }
 
-export async function addMember(name: string, notes: string): Promise<void> {
+export async function addMember(name: string, notes: string): Promise<string> {
   const member: Member = {
     id: newId(),
     name: name.trim(),
@@ -22,6 +22,7 @@ export async function addMember(name: string, notes: string): Promise<void> {
     createdAt: Date.now(),
   };
   await db.members.add(member);
+  return member.id;
 }
 
 export async function updateMember(id: string, name: string, notes: string): Promise<void> {

@@ -2,15 +2,20 @@
 // Phone par ek column, bade screen (tablet/desktop) par chaudi jagah.
 
 import { useEffect } from "react";
+import { useLiveQuery } from "dexie-react-hooks";
+import { db } from "../db/db";
 import { NavLink, Outlet, useLocation } from "react-router";
 import { ClipboardCheck, History, House, Settings, Users } from "lucide-react";
 import { useI18n } from "../i18n";
 import HeroArt from "./HeroArt";
 import { jaaliStyle } from "./pattern";
+import { usePreview } from "../features/profile/PreviewContext";
 
 export default function Layout() {
   const { t } = useI18n();
   const { pathname } = useLocation();
+  const { preview, startProfile } = usePreview();
+  const me = useLiveQuery(() => db.members.filter((m) => m.isSelf === true).first());
 
   // Screen badalne par page hamesha upar se dikhe.
   useEffect(() => {
@@ -33,13 +38,24 @@ export default function Layout() {
       >
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4">
           <div className="min-w-0 flex-1 break-words">
-            <p className="text-sm text-gold-soft">{t.salam}</p>
+            <p className="text-sm text-gold-soft">{me ? `${t.salam}, ${me.name}` : t.salam}</p>
             <h1 className="text-2xl font-bold leading-tight text-[#fffdf6] drop-shadow">{t.appName}</h1>
             <p className="text-sm text-white/80">{t.subtitle}</p>
           </div>
           <HeroArt />
         </div>
       </header>
+
+      {preview && (
+        <div className="border-b border-gold/50 bg-gold-soft">
+          <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2">
+            <p className="min-w-0 break-words text-sm font-bold text-emerald-deep">{t.profile.notCreated}</p>
+            <button onClick={startProfile} className="min-h-10 shrink-0 rounded-xl bg-emerald-main px-4 text-sm font-bold text-white active:scale-95">
+              {t.profile.create}
+            </button>
+          </div>
+        </div>
+      )}
 
       <main className="mx-auto max-w-5xl px-4 pb-28 pt-4">
         <div key={pathname} className="page-in">

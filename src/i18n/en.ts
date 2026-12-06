@@ -7,6 +7,23 @@ export const en: Dictionary = {
 
   splash: { skip: "Skip", tagline: "Islamic Monthly Amal Tracker" },
 
+  profile: {
+    title: "Your profile",
+    name: "Name",
+    city: "City",
+    pick: "Already added? Choose your name",
+    cont: "Continue",
+    you: "You",
+    edit: "Edit",
+    save: "Save",
+    skip: "Skip",
+    later: "Later",
+    create: "Create profile",
+    needTitle: "Profile needed",
+    needText: "Create your profile to use this.",
+    notCreated: "Profile not created",
+    saved: "Profile saved.",
+  },
   exit: { toast: "Press back again to exit" },
 
   nav: { home: "Home", tracker: "Tracker", history: "History", members: "Members", settings: "Settings" },

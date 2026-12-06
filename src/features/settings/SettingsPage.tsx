@@ -1,5 +1,10 @@
 import { useRef, useState, type ReactNode } from "react";
 import { DatabaseBackup, Download, Info, Languages, Sparkles } from "lucide-react";
+import { useLiveQuery } from "dexie-react-hooks";
+import { db } from "../../db/db";
+import { updateProfile, CITY_MAX, NAME_MAX } from "../../db/profile";
+import Avatar from "../../components/Avatar";
+import { usePreview } from "../profile/PreviewContext";
 import { useI18n, type Language } from "../../i18n";
 import Button from "../../components/Button";
 import Card from "../../components/Card";
@@ -32,7 +37,31 @@ function Heading({ icon, children }: { icon: ReactNode; children: ReactNode }) {
 export default function SettingsPage() {
   const { t, language, setLanguage } = useI18n();
   const s = t.settings;
+  const { guard } = usePreview();
   const [intro, setIntro] = useState(isIntroOn);
+
+  // Profile card: naam/shehar badalna (member ka naam bhi saath badalta hai)
+  const me = useLiveQuery(() => db.members.filter((m) => m.isSelf === true).first());
+  const [editing, setEditing] = useState(false);
+  const [pName, setPName] = useState("");
+  const [pCity, setPCity] = useState("");
+  const [pErr, setPErr] = useState("");
+
+  function startEdit() {
+    setPName(me?.name ?? "");
+    setPCity(me?.city ?? "");
+    setPErr("");
+    setEditing(true);
+  }
+
+  async function saveProfile() {
+    if (!pName.trim()) {
+      setPErr(t.members.nameRequired);
+      return;
+    }
+    await updateProfile(pName, pCity);
+    setEditing(false);
+  }
 
   const fileRef = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<BackupFile | null>(null);
@@ -58,6 +87,7 @@ export default function SettingsPage() {
 
   // Phone par share menu (WhatsApp, Drive...) khulta hai; computer par file seedha download hoti hai.
   async function backUp() {
+    if (!guard()) return;
     setBad("");
     const { file, name } = await makeFile();
     try {
@@ -98,6 +128,39 @@ export default function SettingsPage() {
   return (
     <div className="space-y-4">
       <PageTitle>{s.title}</PageTitle>
+
+      {me && (
+        <Card>
+          {!editing ? (
+            <div className="flex items-center gap-3">
+              <Avatar name={me.name} />
+              <div className="min-w-0 flex-1">
+                <p className="break-words text-lg font-bold leading-tight">{me.name}</p>
+                {me.city && <p className="break-words text-sm text-ink/70">{me.city}</p>}
+              </div>
+              <Button className="shrink-0" onClick={startEdit}>
+                {t.profile.edit}
+              </Button>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <label className="block">
+                <span className="mb-1 block font-bold">{t.profile.name}</span>
+                <input value={pName} maxLength={NAME_MAX} onChange={(e) => setPName(e.target.value)} className="min-h-12 w-full rounded-xl border border-ink/20 bg-white px-3 outline-none focus:border-emerald-main" />
+              </label>
+              <label className="block">
+                <span className="mb-1 block font-bold">{t.profile.city}</span>
+                <input value={pCity} maxLength={CITY_MAX} onChange={(e) => setPCity(e.target.value)} className="min-h-12 w-full rounded-xl border border-ink/20 bg-white px-3 outline-none focus:border-emerald-main" />
+              </label>
+              {pErr && <p role="alert" className="font-bold text-red-700">{pErr}</p>}
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-3">
+                <Button onClick={() => setEditing(false)}>{t.members.cancel}</Button>
+                <Button variant="primary" onClick={saveProfile}>{t.profile.save}</Button>
+              </div>
+            </div>
+          )}
+        </Card>
+      )}
 
       <Card>
         <div className="mb-3">

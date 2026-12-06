@@ -14,6 +14,7 @@ import Notice from "../../components/Notice";
 import PageTitle from "../../components/PageTitle";
 import StatusChip from "../../components/StatusChip";
 import MemberForm from "./MemberForm";
+import { usePreview } from "../profile/PreviewContext";
 import { useI18n } from "../../i18n";
 import type { Member } from "../../domain/types";
 
@@ -21,6 +22,7 @@ type FormState = { mode: "closed" } | { mode: "add" } | { mode: "edit"; member: 
 
 export default function MembersPage() {
   const { t } = useI18n();
+  const { guard } = usePreview();
   const [query, setQuery] = useState("");
   const [form, setForm] = useState<FormState>({ mode: "closed" });
   const [toDelete, setToDelete] = useState<Member | null>(null);
@@ -49,7 +51,7 @@ export default function MembersPage() {
         variant="primary"
         className="w-full py-3"
         icon={<Plus size={20} aria-hidden="true" />}
-        onClick={() => setForm({ mode: "add" })}
+        onClick={() => guard() && setForm({ mode: "add" })}
       >
         {t.members.add}
       </Button>
@@ -108,7 +110,10 @@ export default function MembersPage() {
               <div className="flex min-w-0 flex-1 items-center gap-3">
                 <Avatar name={m.name} />
                 <div className="min-w-0">
-                  <p className="break-words text-lg font-bold leading-tight">{m.name}</p>
+                  <p className="break-words text-lg font-bold leading-tight">
+                    {m.name}
+                    {m.isSelf && <span className="ml-2 inline-block rounded-full bg-gold-soft px-2 py-0.5 align-middle text-xs font-bold text-emerald-deep">{t.profile.you}</span>}
+                  </p>
                   {m.notes && <p className="break-words text-sm text-ink/70">{m.notes}</p>}
                 </div>
               </div>
@@ -122,9 +127,11 @@ export default function MembersPage() {
               <Button onClick={() => setMemberActive(m.id, !m.active)}>
                 {m.active ? t.members.makeInactive : t.members.makeActive}
               </Button>
-              <Button variant="danger" className="col-span-2" icon={<Trash2 size={18} aria-hidden="true" />} onClick={() => setToDelete(m)}>
-                {t.members.delete}
-              </Button>
+              {!m.isSelf && (
+                <Button variant="danger" className="col-span-2" icon={<Trash2 size={18} aria-hidden="true" />} onClick={() => setToDelete(m)}>
+                  {t.members.delete}
+                </Button>
+              )}
             </div>
             </Card>
           </li>

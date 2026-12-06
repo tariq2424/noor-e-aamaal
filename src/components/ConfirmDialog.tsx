@@ -10,9 +10,10 @@ interface Props {
   noLabel: string;
   onYes: () => void;
   onNo: () => void;
+  safe?: boolean; // hara 'haan' button (hatane jaise khatre wala kaam na ho to)
 }
 
-export default function ConfirmDialog({ title, text, yesLabel, noLabel, onYes, onNo }: Props) {
+export default function ConfirmDialog({ title, text, yesLabel, noLabel, onYes, onNo, safe }: Props) {
   // body mein lagate hain, taaki kisi card ki animation/transform ise apne andar na jakde
   return createPortal(
     <div className="dlg-back fixed inset-0 z-20 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
@@ -23,7 +24,7 @@ export default function ConfirmDialog({ title, text, yesLabel, noLabel, onYes, o
           <Button onClick={onNo} className="flex-1">
             {noLabel}
           </Button>
-          <button onClick={onYes} className="flex-1 rounded-xl bg-red-700 px-4 font-bold text-white">
+          <button onClick={onYes} className={"flex-1 rounded-xl px-4 font-bold text-white " + (safe ? "bg-emerald-main" : "bg-red-700")}>
             {yesLabel}
           </button>
         </div>

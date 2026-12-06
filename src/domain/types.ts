@@ -16,6 +16,9 @@ export interface Member {
   active: boolean;
   joinedMonth: MonthKey; // is mahine se tracking shuru
   createdAt: number;
+  // Profile: jo zimmedar app chalati hain wo khud bhi ek member hain. Sirf unhi par isSelf hota hai.
+  isSelf?: boolean;
+  city?: string;
 }
 
 // Chaar amal. khamosh aur nekAmal mahine mein ek baar, muzakra aur risala har hafte.

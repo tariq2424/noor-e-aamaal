@@ -7,23 +7,35 @@
 //  3. Ab hum history ki sabse pehli entry par hain, isliye 2.5 second mein dobara Back dabane par phone khud app band karta hai.
 //  4. Koi dobara nahi dabata to sandesh hat'ta hai aur guard wapas daal dete hain.
 // Agar is beech user kisi page par jaata hai, to bhi guard turant wapas aa jaata hai.
+// Popstate ko hum router se PEHLE pakadte hain (module khulte hi listener lagta hai) aur router ko khabar hi nahi
+// dete. Isliye back dabane par page dobara load/refresh jaisa nahi hota, sirf sandesh aata hai.
 
 import { useEffect, useRef, useState } from "react";
-import { useLocation, useNavigate, useNavigationType } from "react-router";
+import { useLocation } from "react-router";
 import { useI18n } from "../i18n";
 
 const WAIT_MS = 2500;
 let guardPushed = false;
 
+// Ye listener module ke import hote hi lagta hai, router ke mount hone se pehle. Isliye router ke listener se
+// pehle chalta hai aur stopImmediatePropagation se router tak back ki khabar jaati hi nahi.
+let onBack: (() => void) | null = null;
+window.addEventListener(
+  "popstate",
+  (e) => {
+    if (!onBack) return;
+    e.stopImmediatePropagation();
+    onBack();
+  },
+  true,
+);
+
 export default function ExitGuard() {
   const { t } = useI18n();
   const loc = useLocation();
-  const navigate = useNavigate();
-  const navType = useNavigationType();
-  const navRef = useRef(navigate);
-  navRef.current = navigate;
-  // Aakhri "asli" page. Back (POP) se bani location isme nahi ginte.
-  const lastGood = useRef(loc.pathname + loc.search);
+  const here = loc.pathname + loc.search;
+  const lastGood = useRef(here);
+  lastGood.current = here;
   const [armed, setArmed] = useState(false);
   const armedRef = useRef(false);
   const timer = useRef<number | undefined>(undefined);
@@ -43,14 +55,9 @@ export default function ExitGuard() {
       guardPushed = true;
       pushGuard();
     }
-
-    function onPop(e: PopStateEvent) {
-      e.stopImmediatePropagation();
-      // Hum ab history ki pehli entry par hain, jiska URL purana hota hai. Usi entry ko abhi wale page ke
-      // URL se badal dete hain (replace), taaki page wahi rahe aur reload par bhi wahi khule.
-      window.setTimeout(() => {
-        navRef.current(lastGood.current, { replace: true });
-      }, 0);
+    onBack = () => {
+      // Hum history ki pehli entry par aa gaye; uska URL abhi wale page ka kar dete hain (page ko chhue bina).
+      window.history.replaceState(window.history.state, "", `#${lastGood.current}`);
       if (armedRef.current) return;
       armedRef.current = true;
       setArmed(true);
@@ -58,24 +65,22 @@ export default function ExitGuard() {
         disarm();
         pushGuard();
       }, WAIT_MS);
-    }
-    window.addEventListener("popstate", onPop, true);
-    return () => window.removeEventListener("popstate", onPop, true);
+    };
+    return () => {
+      onBack = null;
+      window.clearTimeout(timer.current);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Sandesh dikhte waqt user kisi aur page par gaya: guard wapas, sandesh band.
   useEffect(() => {
-    if (navType === "POP") return;
-    // Hamari apni "page wapas lagao" navigation: location lastGood jaisi hi hai, user ne kuch nahi badla.
-    if (loc.pathname + loc.search === lastGood.current) return;
-    lastGood.current = loc.pathname + loc.search;
     if (armedRef.current) {
       disarm();
       pushGuard();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loc.pathname, loc.search]);
+  }, [here]);
 
   if (!armed) return null;
   return (

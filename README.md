@@ -17,6 +17,7 @@ Built by Khalak Tariq Abdul Aziz.
   - Nek Amal Risala (once a month)
 - Weeks run Saturday to Saturday. A month has 4 or 5 weeks, one for each Saturday.
 - Every month starts fresh on the 1st. Earlier months stay in History and can still be edited.
+- A profile (name and city) for the person who runs the app. She is added as a member automatically and cannot be deleted, only made inactive.
 - Monthly report as an image or PDF (with a QR code to the app), ready to share.
 - Backup and restore of all data as a single file.
 - Installs to the home screen and works without internet (PWA).
@@ -55,7 +56,8 @@ npm run preview    # serve the production build
 | `src/domain/backup.ts` | Builds and validates the backup file |
 | `src/domain/types.ts` | Shared types |
 | `src/db/db.ts` | Dexie database (`members`, `records`) |
-| `src/db/members.ts`, `records.ts`, `backup.ts` | Saving members and ticks, backup and restore |
+| `src/db/members.ts`, `records.ts`, `backup.ts`, `profile.ts` | Saving members, ticks and profile; backup and restore |
+| `src/features/profile/` | First-run profile screen |
 | `src/features/home/` | Home: month card, weeks, member counts, activity status |
 | `src/features/tracker/` | Tracker by activity, by member, and member cards for small screens |
 | `src/features/history/` | History of all months |
